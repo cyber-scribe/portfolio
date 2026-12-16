@@ -19,14 +19,29 @@ export default function App() {
   const [showMore, setShowMore] = useState(false);
   const [showGoToTop, setShowGoToTop] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio contact from ${form.name}`);
-    const body = encodeURIComponent(
-      `${form.message}\n\nFrom: ${form.name} (${form.email})`,
-    );
-    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formspree.io/f/xnpvzbjr", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   useEffect(() => {
@@ -308,7 +323,7 @@ export default function App() {
             Education & Certifications
           </h2>
 
-          <div className="mt-10 grid md:grid-cols-2 gap-6">
+          <div className="mt-10 max-w-2xl mx-auto">
             {education.map((edu, idx) => (
               <motion.div
                 key={idx}
@@ -328,7 +343,7 @@ export default function App() {
             ))}
           </div>
 
-          {certifications.length > 0 && (
+          {/* {certifications.length > 0 && (
             <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {certifications.map((cert, idx) => (
                 <div
@@ -342,7 +357,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-          )}
+          )} */}
         </section>
 
         {/* ACHIEVEMENTS */}
@@ -499,17 +514,9 @@ export default function App() {
             Let's connect and collaborate!
           </p>
 
-          <div className="grid md:grid-cols-2 gap-10 items-start max-w-4xl mx-auto">
-            <div>
-              <a
-                href={`mailto:${personal.email}`}
-                className={`inline-flex items-center gap-3 p-3 rounded-lg ${theme.cardBg} ${theme.hover} transition`}
-              >
-                <Mail className={`w-5 h-5 ${theme.text}`} />
-                <span className={theme.textAlt}>{personal.email}</span>
-              </a>
-
-              <div className="flex gap-6 mt-6">
+          <div className="grid md:grid-cols-2 gap-10 items-center max-w-3xl mx-auto">
+            <div className="flex flex-col items-center gap-4 text-center">
+              <div className="flex gap-7">
                 <a
                   href={socials.github}
                   target="_blank"
@@ -559,10 +566,22 @@ export default function App() {
               />
               <button
                 type="submit"
-                className="rounded-lg bg-amber-500 px-6 py-3 font-semibold text-zinc-950 transition hover:bg-amber-400"
+                disabled={status === "sending"}
+                className="rounded-lg bg-amber-500 px-6 py-3 font-semibold text-zinc-950 transition hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Message
+                {status === "sending" ? "Sending..." : "Send Message"}
               </button>
+
+              {status === "success" && (
+                <p className="text-sm text-emerald-400">
+                  Thanks! Your message was sent.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="text-sm text-red-400">
+                  Something went wrong. Please try again.
+                </p>
+              )}
             </form>
           </div>
         </section>
