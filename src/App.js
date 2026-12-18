@@ -330,6 +330,11 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                whileHover={{
+                  scale: 1.02,
+                  boxShadow: `5px 5px 10px ${dark ? "#f59e0b" : "#b45309"}`,
+                }}
                 className={`p-6 rounded-xl ${theme.cardBg} border ${theme.border} shadow`}
               >
                 <h3 className={`text-lg font-semibold ${theme.text}`}>
