@@ -16,18 +16,11 @@ export const socials = {
 };
 
 export const skills = {
-  Languages: [
-    "C",
-    "Python",
-    "Java",
-    "SQL",
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "TypeScript",
-  ],
-  Frameworks: ["React.js", "Express.js", "Tailwind CSS", "Bootstrap"],
-  Tools: ["Git", "GitHub"],
+  Languages: ["Java", "Python", "C", "JavaScript", "TypeScript"],
+  Frontend: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+  Backend: ["Node.js", "Express.js", "REST APIs"],
+  Databases: ["MongoDB", "SQL"],
+  Tools: ["Git", "GitHub", "VS Code", "Postman", "Linux"],
 };
 
 export const experience = [

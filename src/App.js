@@ -98,7 +98,7 @@ export default function App() {
               "Experience",
               "Projects",
               "Education",
-              "Achievements",
+              // "Achievements",
               "Contact",
             ].map((label) => (
                 <a
@@ -320,7 +320,7 @@ export default function App() {
         {/* EDUCATION & CERTIFICATIONS */}
         <section id="education" className="mt-24 scroll-mt-24">
           <h2 className={`text-3xl font-bold ${theme.text} text-center`}>
-            Education & Certifications
+            Education
           </h2>
 
           <div className="mt-10 max-w-2xl mx-auto">
@@ -347,29 +347,13 @@ export default function App() {
               </motion.div>
             ))}
           </div>
-
-          {/* {certifications.length > 0 && (
-            <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {certifications.map((cert, idx) => (
-                <div
-                  key={idx}
-                  className={`p-4 rounded-lg ${theme.cardBg} border ${theme.border}`}
-                >
-                  <h4 className={`font-semibold ${theme.text}`}>{cert.title}</h4>
-                  <p className={`text-sm ${theme.textAlt}`}>
-                    {cert.issuer} · {cert.year}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )} */}
         </section>
 
         {/* ACHIEVEMENTS */}
         {achievements.length > 0 && (
           <section id="achievements" className="mt-24 scroll-mt-24">
             <h2 className={`text-3xl font-bold ${theme.text} text-center`}>
-              Achievements & Hackathons
+              Achievements & Certifications
             </h2>
 
             <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -394,6 +378,21 @@ export default function App() {
                 </motion.a>
               ))}
             </div>
+            {certifications.length > 0 && (
+            <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {certifications.map((cert, idx) => (
+                <div
+                  key={idx}
+                  className={`p-4 rounded-lg ${theme.cardBg} border ${theme.border}`}
+                >
+                  <h4 className={`font-semibold ${theme.text}`}>{cert.title}</h4>
+                  <p className={`text-sm ${theme.textAlt}`}>
+                    {cert.issuer} · {cert.year}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
           </section>
         )}
 
