@@ -79,6 +79,14 @@ export default function App() {
         dark ? "text-gray-100" : "text-gray-900"
       } font-mono overflow-x-hidden`}
     >
+      {/* SKIP LINK */}
+      <a
+        href="#about"
+        className="absolute left-2 top-2 z-[60] -translate-y-20 rounded-lg bg-amber-500 px-4 py-2 font-semibold text-zinc-950 transition-transform focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+
       {/* NAVBAR */}
       <header
         className={`sticky top-0 z-50 ${theme.bg}/90 backdrop-blur-md border-b ${theme.border}`}
@@ -186,7 +194,7 @@ export default function App() {
         </motion.div>
       </header>
 
-      <main id="about" className="max-w-6xl mx-auto px-6 pb-16">
+      <main id="about" tabIndex={-1} className="max-w-6xl mx-auto px-6 pb-16 focus:outline-none">
         {/* ABOUT / HERO */}
         <section
           id="hero"
@@ -208,7 +216,7 @@ export default function App() {
               transition={{ delay: 0.6, duration: 1 }}
               className={`mt-4 text-lg ${theme.textAlt}`}
             >
-              <h3 className="font-bold text-xl mb-2">{personal.role}</h3>
+              <h2 className="font-bold text-xl mb-2">{personal.role}</h2>
 
               <p>{personal.tagline}</p>
             </motion.div>
@@ -226,7 +234,9 @@ export default function App() {
           <div className="flex justify-center">
             <div className="w-64 h-64 flex items-center justify-center text-gray-400">
               <img
-                src="pfp.jpeg"
+                src="pfp.webp"
+                width={256}
+                height={256}
                 className="rounded-full"
                 alt="Vaidehi Dubey"
               />
@@ -240,35 +250,29 @@ export default function App() {
             Skills
           </h2>
 
-          <div className="mt-12 grid md:grid-cols-3 gap-10">
+          <div className="mt-12 max-w-3xl mx-auto space-y-6">
             {Object.entries(skills).map(([category, list]) => (
-              <motion.div
+              <div
                 key={category}
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: `2px 2px 6px ${dark ? "#f59e0b" : "#b45309"}`,
-                }}
-                transition={{ type: "spring", stiffness: 200 }}
-                className={`p-8 rounded-2xl ${theme.cardBg} border ${theme.border} shadow-lg flex flex-col`}
+                className={`flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-2xl ${theme.cardBg} border ${theme.border} shadow-sm`}
               >
                 <h3
-                  className={`text-xl font-semibold mb-6 ${theme.text} text-center`}
+                  className={`text-sm font-semibold uppercase tracking-wider sm:w-32 shrink-0 ${theme.text}`}
                 >
                   {category}
                 </h3>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="flex flex-1 min-w-0 flex-wrap gap-2">
                   {list.map((skill) => (
-                    <motion.div
+                    <span
                       key={skill}
-                      whileHover={{ scale: 1.08 }}
-                      className={`px-3 py-2 text-center rounded-lg border ${theme.border} ${theme.bg} ${theme.textAlt} shadow-sm cursor-default`}
+                      className={`px-3 py-1.5 text-sm rounded-full border ${theme.border} ${theme.bg} ${theme.textAlt}`}
                     >
                       {skill}
-                    </motion.div>
+                    </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
@@ -297,11 +301,11 @@ export default function App() {
                   {exp.company}
                 </h3>
 
-                <h6
+                <h3
                   className={`text-md font-bold whitespace-nowrap ${theme.text}`}
                 >
                   {exp.role}
-                </h6>
+                </h3>
 
                 <p className={`text-sm mb-4 ${theme.textAlt}`}>
                   {exp.duration}
@@ -432,6 +436,8 @@ export default function App() {
                   <img
                     src={p.img}
                     alt={`${p.title} project preview`}
+                    width={400}
+                    height={192}
                     loading="lazy"
                     className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

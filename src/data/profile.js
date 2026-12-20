@@ -53,7 +53,7 @@ export const projects = [
   {
     id: 1,
     title: "EcoLearn",
-    img: "H.png",
+    img: "H.webp",
     featured: true,
     description:
       "Sustainability-focused learning platform with progress tracking and reward streaks.",
@@ -64,7 +64,7 @@ export const projects = [
   {
     id: 2,
     title: "MicroStep-Anchor",
-    img: "I.png",
+    img: "I.webp",
     featured: true,
     description:
       "Productivity app that breaks large tasks into achievable micro-steps.",
@@ -75,7 +75,7 @@ export const projects = [
   {
     id: 3,
     title: "Digital Notice Board Platform",
-    img: "C.png",
+    img: "C.webp",
     featured: true,
     description:
       "Role-based campus bulletin board for posting and managing notices in real time.",
@@ -86,7 +86,7 @@ export const projects = [
   {
     id: 4,
     title: "Word Scramble Game",
-    img: "A.png",
+    img: "A.webp",
     featured: false,
     description: "Browser word game with timer, scoring, and responsive UI.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
@@ -96,7 +96,7 @@ export const projects = [
   {
     id: 5,
     title: "Link to QR Generator",
-    img: "B.png",
+    img: "B.webp",
     featured: false,
     description: "Converts URLs into downloadable QR codes instantly.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
@@ -106,7 +106,7 @@ export const projects = [
   {
     id: 6,
     title: "LoopOut",
-    img: "J.png",
+    img: "J.webp",
     featured: false,
     description:
       "React app built to practice component state and routing patterns.",
@@ -117,7 +117,7 @@ export const projects = [
   {
     id: 7,
     title: "Password Analyzer",
-    img: "E.png",
+    img: "E.webp",
     featured: false,
     description: "Scores password strength with real-time feedback.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
@@ -128,7 +128,7 @@ export const projects = [
   {
     id: 8,
     title: "Temperature Convertor",
-    img: "F.png",
+    img: "F.webp",
     featured: false,
     description: "Converts between Celsius, Fahrenheit, and Kelvin.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
@@ -139,7 +139,7 @@ export const projects = [
   {
     id: 9,
     title: "Weather App",
-    img: "G.png",
+    img: "G.webp",
     featured: false,
     description: "Fetches live weather by city using a public weather API.",
     technologies: ["HTML5", "CSS3", "JavaScript", "Weather API"],
