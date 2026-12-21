@@ -4,7 +4,6 @@ export const personal = {
   tagline:
     "I enjoy problem-solving, turning ideas into practical solutions, and contributing in collaborative environments. Curious learner who sees challenges as opportunities to learn and create impact.",
   location: "India",
-  email: "vaidehii.dubey@gmail.com",
   resumeUrl:
     "https://drive.google.com/file/d/1tddA4NXhg2wxQnFR2fOkcmG8ZOn8Kptb/view",
   availableForWork: true,

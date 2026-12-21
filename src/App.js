@@ -1,7 +1,6 @@
-import "./App.css";
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, ExternalLink, ArrowUp, Mail } from "lucide-react";
+import { Github, Linkedin, ExternalLink, ArrowUp } from "lucide-react";
 import {
   personal,
   socials,
@@ -13,9 +12,22 @@ import {
   projects,
 } from "./data/profile";
 
+const navLinks = [
+  "About",
+  "Skills",
+  "Experience",
+  "Projects",
+  "Education",
+  "Contact",
+];
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(() => {
+    const stored = localStorage.getItem("theme");
+    if (stored) return stored === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
   const [showMore, setShowMore] = useState(false);
   const [showGoToTop, setShowGoToTop] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -43,6 +55,10 @@ export default function App() {
       setStatus("error");
     }
   };
+
+  useEffect(() => {
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  }, [dark]);
 
   useEffect(() => {
     const updateGoToTopVisibility = () => {
@@ -100,15 +116,7 @@ export default function App() {
           </a>
 
           <nav className="hidden md:flex gap-8 text-sm items-center">
-            {[
-              "About",
-              "Skills",
-              "Experience",
-              "Projects",
-              "Education",
-              // "Achievements",
-              "Contact",
-            ].map((label) => (
+            {navLinks.map((label) => (
                 <a
                   key={label}
                   href={`#${label.toLowerCase()}`}
@@ -163,15 +171,7 @@ export default function App() {
           className={`fixed top-14 h-fit w-full md:hidden overflow-hidden backdrop-blur-sm opacity-85 ${theme.bg} shadow-lg`}
         >
           <div className="flex flex-col items-center py-4 gap-4">
-            {[
-              "About",
-              "Skills",
-              "Experience",
-              "Projects",
-              "Education",
-              "Achievements",
-              "Contact",
-            ].map((label) => (
+            {navLinks.map((label) => (
                 <a
                   key={label}
                   href={`#${label.toLowerCase()}`}
